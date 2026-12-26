@@ -12,22 +12,28 @@ let package = Package(
     ],
     products: [
         .library(name: "ChatClientKit", type: .dynamic, targets: ["ChatClientKit"]),
+        .library(name: "ServerEvent", targets: ["ServerEvent"]),
     ],
     dependencies: [],
     targets: [
         .target(
             name: "ChatClientKit",
-            dependencies: [
-                "ServerEvent",
-            ]
+            dependencies: []
         ),
-        .target(name: "ServerEvent"),
+        .target(
+            name: "ServerEvent",
+            dependencies: ["ChatClientKit"]
+        ),
         .testTarget(
             name: "ChatClientKitTests",
-            dependencies: ["ChatClientKit"],
+            dependencies: ["ChatClientKit", "ServerEvent"],
             resources: [
                 .copy("Fixtures"),
             ]
+        ),
+        .testTarget(
+            name: "ChatClientKitBinaryTests",
+            dependencies: ["ChatClientKit", "ServerEvent"]
         ),
     ]
 )
